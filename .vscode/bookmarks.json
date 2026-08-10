@@ -49,7 +49,7 @@
 			"path": "tests/LifeTimedStoreTestTrait.php",
 			"bookmarks": [
 				{
-					"line": 26,
+					"line": 29,
 					"column": 0,
 					"label": "todo with interface"
 				}
@@ -59,7 +59,7 @@
 			"path": "tests/FileBasedStoreTestTrait.php",
 			"bookmarks": [
 				{
-					"line": 21,
+					"line": 22,
 					"column": 0,
 					"label": "todo with interface"
 				}

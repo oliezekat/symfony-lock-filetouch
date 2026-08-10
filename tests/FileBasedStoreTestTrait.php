@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Oliezekat\SymfonyLockFileTouch\Tests;
 
+use PHPUnit\Framework\Attributes\Depends;
 use Symfony\Component\Lock\Key;
 use Symfony\Component\Lock\PersistingStoreInterface;
 use Symfony\Component\Lock\Exception\LockConflictedException;
@@ -20,9 +21,7 @@ trait FileBasedStoreTestTrait
      */
     abstract protected function createStoreInstance(): PersistingStoreInterface;
 
-    /**
-     * @depends testSave
-     */
+    #[Depends('testSave')]
     public function testSaveWithIsolatedStoresOnSameResources(): void
     {
         $store1 = $this->getStore();

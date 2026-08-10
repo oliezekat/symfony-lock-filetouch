@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Oliezekat\SymfonyLockFileTouch\Tests;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Medium;
 use Symfony\Component\Lock\Key;
 use Symfony\Component\Lock\PersistingStoreInterface;
 use Symfony\Component\Lock\Exception\InvalidTtlException;
 use Symfony\Component\Lock\Exception\LockConflictedException;
 
+#[Medium]
 trait LifeTimedStoreTestTrait
 {
     /**
@@ -28,8 +31,8 @@ trait LifeTimedStoreTestTrait
 
     /**
      * Tests the store thrown exception when put off invalid expiration (TTL).
-     * @depends testExpiration
      */
+    #[Depends('testExpiration')]
     public function testPutOffInvalidExpiration(): void
     {
         $this->expectException(InvalidTtlException::class);
@@ -42,10 +45,7 @@ trait LifeTimedStoreTestTrait
         $store->putOffExpiration($key, ((4 * $clockDelay) + 1) / 1000000);
     }
 
-    /**
-     * @medium
-     * @depends testSave
-     */
+    #[Depends('testSave')]
     public function testSaveAfterStoreLifeTimeOnSameResources(): void
     {
         $clockDelay = $this->getClockDelay();
