@@ -38,4 +38,5 @@ $lock->release();
  * [Symfony Lock documentation](https://symfony.com/doc/current/components/lock.html)
  * [Symfony Lock 6.4 code](https://github.com/symfony/lock/tree/6.4) for PHP 8.1
  * [Symfony Lock 7.4 code](https://github.com/symfony/lock/tree/7.4) for PHP 8.2
+ * [Symfony Lock 8.1 code](https://github.com/symfony/lock/tree/8.1) for PHP 8.4
 
