@@ -10,10 +10,13 @@ declare(strict_types=1);
 
 namespace Oliezekat\SymfonyLockFileTouch\Tests;
 
+use PHPUnit\Framework\Attributes\Depends;
+use PHPUnit\Framework\Attributes\Medium;
 use Symfony\Component\Lock\Key;
 use Symfony\Component\Lock\PersistingStoreInterface;
 use Symfony\Component\Lock\Exception\LockExpiredException;
 
+#[Medium]
 trait ExpiringStoreTestTrait
 {
     /**
@@ -32,8 +35,8 @@ trait ExpiringStoreTestTrait
      * Tests the store automatically delete the key when it expire.
      *
      * This test is time-sensitive: the $clockDelay could be adjusted.
-     * @depends testSave
      */
+    #[Depends('testSave')]
     public function testExpiration(): void
     {
         $key = new Key(static::class . '::' . __FUNCTION__);
@@ -51,8 +54,8 @@ trait ExpiringStoreTestTrait
 
     /**
      * Tests the store thrown exception when TTL expires.
-     * @depends testExpiration
      */
+    #[Depends('testExpiration')]
     public function testAbortAfterExpiration(): void
     {
         $this->expectException(LockExpiredException::class);
@@ -68,8 +71,8 @@ trait ExpiringStoreTestTrait
      * Tests the refresh can push the limits to the expiration.
      *
      * This test is time-sensitive: the $clockDelay could be adjusted.
-     * @depends testExpiration
      */
+    #[Depends('testExpiration')]
     public function testRefreshLock(): void
     {
         $clockDelay = $this->getClockDelay();
@@ -86,9 +89,7 @@ trait ExpiringStoreTestTrait
         $this->assertFalse($store->exists($key));
     }
 
-    /**
-     * @depends testExpiration
-     */
+    #[Depends('testExpiration')]
     public function testSetExpiration(): void
     {
         $key = new Key(static::class . '::' . __FUNCTION__);
@@ -101,9 +102,7 @@ trait ExpiringStoreTestTrait
         $this->assertLessThanOrEqual(1, $key->getRemainingLifetime());
     }
 
-    /**
-     * @depends testSave
-     */
+    #[Depends('testSave')]
     public function testExpiredLockCleaned(): void
     {
         $key1 = new Key(static::class . '::' . __FUNCTION__);

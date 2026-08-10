@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace Oliezekat\SymfonyLockFileTouch\Tests;
 
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\Depends;
 use Symfony\Component\Lock\Key;
 use Symfony\Component\Lock\PersistingStoreInterface;
 use Symfony\Component\Lock\Exception\LockConflictedException;
@@ -42,9 +43,7 @@ abstract class AbstractStoreTestCase extends TestCase
         $this->assertFalse($store->exists($key));
     }
 
-    /**
-     * @depends testSave
-     */
+    #[Depends('testSave')]
     public function testSaveWithDifferentResources(): void
     {
         $store = $this->getStore();
@@ -69,9 +68,7 @@ abstract class AbstractStoreTestCase extends TestCase
         $this->assertFalse($store->exists($key2));
     }
 
-    /**
-     * @depends testSave
-     */
+    #[Depends('testSave')]
     public function testSaveWithDifferentKeysOnSameResources(): void
     {
         $store = $this->getStore();
@@ -106,9 +103,7 @@ abstract class AbstractStoreTestCase extends TestCase
         $this->assertFalse($store->exists($key2));
     }
 
-    /**
-     * @depends testSave
-     */
+    #[Depends('testSave')]
     public function testSaveTwice(): void
     {
         $store = $this->getStore();
@@ -123,9 +118,7 @@ abstract class AbstractStoreTestCase extends TestCase
         $store->delete($key);
     }
 
-    /**
-     * @depends testSave
-     */
+    #[Depends('testSave')]
     public function testDeleteIsolated(): void
     {
         $store = $this->getStore();
