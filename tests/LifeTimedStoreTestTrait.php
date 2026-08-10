@@ -43,7 +43,7 @@ trait LifeTimedStoreTestTrait
     }
 
     /**
-     *
+     * @medium
      * @depends testSave
      */
     public function testSaveAfterStoreLifeTimeOnSameResources(): void

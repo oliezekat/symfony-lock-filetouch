@@ -32,6 +32,7 @@ trait ExpiringStoreTestTrait
      * Tests the store automatically delete the key when it expire.
      *
      * This test is time-sensitive: the $clockDelay could be adjusted.
+     * @medium
      * @depends testSave
      */
     public function testExpiration(): void
@@ -68,6 +69,7 @@ trait ExpiringStoreTestTrait
      * Tests the refresh can push the limits to the expiration.
      *
      * This test is time-sensitive: the $clockDelay could be adjusted.
+     * @medium
      * @depends testExpiration
      */
     public function testRefreshLock(): void
